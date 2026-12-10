@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c5b29f">
+  <title>Datos bancarios | City Hats</title>
+  <style>
+    :root { --sand:#c5b29f; --brown:#75604f; --cream:#fffdf8; --line:rgba(255,253,248,.8); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; padding:28px 16px; display:flex; align-items:center; justify-content:center; background:var(--sand); color:var(--cream); font-family:Georgia,"Times New Roman",serif; }
+    main { width:min(100%,440px); }
+    .top { background:#fff; color:var(--brown); border-radius:28px 28px 0 0; padding:27px 20px 23px; text-align:center; box-shadow:0 8px 18px #57463535; }
+    .top h1 { margin:0; font-size:clamp(38px,10vw,58px); font-weight:400; letter-spacing:-2px; }
+    .top p { margin:0; font-size:clamp(26px,7vw,37px); font-style:italic; font-weight:bold; }
+    .panel { background:var(--sand); padding:30px 25px 32px; border-radius:0 0 28px 28px; box-shadow:0 12px 18px #57463545; }
+    .label { font-size:13px; letter-spacing:.06em; margin:0 0 8px; opacity:.95; }
+    .value { font-size:clamp(23px,6vw,29px); line-height:1.2; overflow-wrap:anywhere; margin:0; }
+    .rule { border:0; border-top:1px solid var(--line); margin:22px 0; }
+    .account { font-size:clamp(20px,5.6vw,27px); letter-spacing:.015em; }
+    button { width:100%; border:0; border-radius:12px; padding:14px 16px; margin-top:12px; background:var(--cream); color:var(--brown); font:600 14px Arial,sans-serif; letter-spacing:.04em; cursor:pointer; }
+    button:active { transform:scale(.99); }
+    .all { background:var(--brown); color:white; margin-top:20px; }
+    #notice { min-height:18px; margin:12px 0 0; text-align:center; font:12px Arial,sans-serif; }
+    .brand { display:block; width:190px; max-width:62%; height:auto; margin:22px auto 0; }
+    footer { text-align:center; color:var(--cream); font:11px Arial,sans-serif; opacity:.9; margin:8px 0 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="top"><h1>DATOS</h1><p>Bancarios</p></header>
+    <section class="panel" aria-label="Datos para transferencia">
+      <p class="label">BENEFICIARIO</p>
+      <p class="value">REGINA TINAJERO</p>
+      <hr class="rule">
+      <p class="label">CLABE INTERBANCARIA</p>
+      <p class="value account" id="clabe">722969010713538003</p>
+      <button type="button" onclick="copyText('clabe')">COPIAR CLABE</button>
+      <hr class="rule">
+      <p class="label">BANCO</p>
+      <p class="value">MERCADO PAGO W</p>
+      <button class="all" type="button" onclick="copyAll()">COPIAR TODOS LOS DATOS</button>
+      <p id="notice" role="status" aria-live="polite"></p>
+    </section>
+    <img class="brand" src="cityhats-logo.png" alt="City Hats — The Hatstore Since 2021">
+    <footer>Datos bancarios para transferencia</footer>
+  </main>
+  <script>
+    async function copyValue(value) {
+      try { await navigator.clipboard.writeText(value); }
+      catch (e) {
+        const input=document.createElement('textarea'); input.value=value; document.body.appendChild(input);
+        input.select(); document.execCommand('copy'); input.remove();
+      }
+      document.getElementById('notice').textContent='¡Copiado! Ya puedes pegarlo en tu banca móvil.';
+    }
+    function copyText(id) { copyValue(document.getElementById(id).textContent.trim()); }
+    function copyAll() { copyValue('Beneficiario: REGINA TINAJERO\nCLABE: 722969010713538003\nBanco: MERCADO PAGO W'); }
+  </script>
+</body>
+</html>
