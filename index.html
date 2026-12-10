@@ -19,11 +19,15 @@
     .rule { border:0; border-top:1px solid var(--line); margin:22px 0; }
     .account { font-size:clamp(20px,5.6vw,27px); letter-spacing:.015em; }
     button { width:100%; border:0; border-radius:12px; padding:14px 16px; margin-top:12px; background:var(--cream); color:var(--brown); font:600 14px Arial,sans-serif; letter-spacing:.04em; cursor:pointer; }
-    button:active { transform:scale(.99); }
+    button:active, .social-link:active { transform:scale(.99); }
     .all { background:var(--brown); color:white; margin-top:20px; }
     #notice { min-height:18px; margin:12px 0 0; text-align:center; font:12px Arial,sans-serif; }
-    .brand { display:block; width:190px; max-width:62%; height:auto; margin:22px auto 0; }
-    footer { text-align:center; color:var(--cream); font:11px Arial,sans-serif; opacity:.9; margin:8px 0 0; }
+    .brand { display:block; width:190px; max-width:62%; height:auto; margin:22px auto 18px; }
+    .social { text-align:center; padding:0 4px 8px; }
+    .social-title { font-size:16px; margin:0 0 13px; color:var(--cream); }
+    .social-link { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:15px 16px; margin:10px 0; border-radius:12px; background:var(--cream); color:var(--brown); text-decoration:none; font:600 14px Arial,sans-serif; letter-spacing:.025em; }
+    .social-link svg { width:19px; height:19px; flex:none; }
+    footer { text-align:center; color:var(--cream); font:11px Arial,sans-serif; opacity:.9; margin:12px 0 0; }
   </style>
 </head>
 <body>
@@ -42,8 +46,25 @@
       <button class="all" type="button" onclick="copyAll()">COPIAR TODOS LOS DATOS</button>
       <p id="notice" role="status" aria-live="polite"></p>
     </section>
+
     <img class="brand" src="cityhats-logo.png" alt="City Hats — The Hatstore Since 2021">
-    <footer>Datos bancarios para transferencia</footer>
+
+    <section class="social" aria-label="Redes sociales y contacto">
+      <p class="social-title">¡Conoce más de City Hats!</p>
+      <a class="social-link" href="https://www.instagram.com/cityhats_gdl/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle>
+        </svg>
+        INSTAGRAM · @CITYHATS_GDL
+      </a>
+      <a class="social-link" href="https://wa.me/message/K7H4HVSGBWUBA1" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l5.9-1.5A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.7 9.7 0 0 1-4.9-1.3l-.4-.2-3.5.9.9-3.4-.2-.4A9.7 9.7 0 1 1 12 21Zm5.3-7.3c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.6-1-2.2c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11 11 0 0 0 4.2 3.7c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4s-.2-.2-.5-.4Z"></path>
+        </svg>
+        WHATSAPP · CONTÁCTANOS
+      </a>
+    </section>
+    <footer>THE HATSTORE • SINCE 2021</footer>
   </main>
   <script>
     async function copyValue(value) {
